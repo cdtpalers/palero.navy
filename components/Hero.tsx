@@ -27,7 +27,7 @@ const Hero: React.FC = () => {
     { label: 'ACADEMY', value: 'Philippine Military Academy' },
     { label: 'GRADUATION', value: PROFILE.graduation },
     { label: 'COMMISSION', value: PROFILE.commission },
-    { label: 'HOMETOWN', value: 'San Miguel, Iloilo, PH' },
+    { label: 'HOMETOWN', value: 'Pavia, Iloilo, PH' },
     { label: 'INTEREST', value: 'AI Tools, Workflows & Tech' },
   ];
 

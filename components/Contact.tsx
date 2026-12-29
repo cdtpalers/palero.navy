@@ -28,7 +28,7 @@ const Contact: React.FC = () => {
         <div className="grid md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-7 space-y-4">
             <div className="font-mono text-xs text-navy-green">
-              ● CHANNEL_OPEN // SAN MIGUEL, ILOILO, PH
+              ● CHANNEL_OPEN // PAVIA, ILOILO, PH
             </div>
             <h3 className="text-2xl sm:text-3xl font-bold text-navy-fg tracking-tight">
               Let&apos;s connect.
