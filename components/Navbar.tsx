@@ -40,9 +40,13 @@ const Navbar: React.FC = () => {
       <div className="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
         <a
           href="#hero"
-          className="font-mono font-bold text-base sm:text-lg tracking-tight flex items-center gap-1.5 group"
+          className="font-mono font-bold text-base sm:text-lg tracking-tight flex items-center gap-2.5 group"
         >
-          <span className="inline-block w-2 h-2 rounded-full bg-navy-gold shadow-[0_0_8px_rgba(224,179,84,0.65)]" />
+          <img
+            src="/profile.jpg"
+            alt={PROFILE.fullName}
+            className="w-7 h-7 rounded-full object-cover border border-navy-gold/60 shadow-[0_0_8px_rgba(224,179,84,0.35)]"
+          />
           <span className="text-navy-fg group-hover:text-navy-cyan transition-colors">
             {PROFILE.brand}
           </span>

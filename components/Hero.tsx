@@ -97,7 +97,33 @@ const Hero: React.FC = () => {
             </div>
 
             {/* Telemetry Content */}
-            <div className="p-5 font-mono text-xs space-y-3.5">
+            <div className="p-5 font-mono text-xs space-y-4">
+              {/* Cadet Avatar Header */}
+              <div className="flex items-center gap-4 pb-4 border-b border-navy-comment/15">
+                <div className="relative shrink-0">
+                  <img
+                    src="/profile.jpg"
+                    alt={PROFILE.fullName}
+                    className="w-20 h-20 rounded-xl object-cover border-2 border-navy-gold/50 shadow-[0_0_20px_rgba(224,179,84,0.2)]"
+                  />
+                  <span
+                    className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-navy-green border-2 border-navy-bg"
+                    title="Active Cadet"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[10px] tracking-widest text-navy-gold uppercase">
+                    CADET_ID // 2027
+                  </div>
+                  <div className="font-sans font-bold text-base text-navy-fg truncate mt-0.5">
+                    {PROFILE.fullName}
+                  </div>
+                  <div className="text-[11px] text-navy-cyan mt-0.5">
+                    @{PROFILE.githubHandle}
+                  </div>
+                </div>
+              </div>
+
               <div className="text-navy-comment">
                 <span className="text-navy-green mr-2">$</span>
                 <span>cat cadet_profile.txt</span>
