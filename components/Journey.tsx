@@ -2,103 +2,139 @@ import React from 'react';
 import { JOURNEY_DATA } from '../constants';
 
 const Journey: React.FC = () => {
+  const [primary, ...secondary] = JOURNEY_DATA;
+
   return (
-    <section id="journey" className="py-16 md:py-24 scroll-mt-20 border-t border-navy-comment/15">
-      <div className="flex items-center gap-3 mb-4">
-        <span className="font-mono text-xs text-navy-gold">02 //</span>
-        <h2 className="font-mono text-xl sm:text-2xl font-bold text-navy-fg tracking-tight">
-          PMA_&amp;_NAVY_JOURNEY
-        </h2>
-        <div className="flex-1 border-t border-navy-comment/15" />
-      </div>
-      <p className="text-navy-muted text-sm sm:text-base max-w-2xl mb-10 leading-relaxed">
-        Academic foundation, cadet leadership, and naval preparation on the path to commissioning
-        in April 2027.
-      </p>
-
-      <div className="relative">
-        {/* Vertical Timeline Line */}
-        <div className="absolute left-[7px] sm:left-[9px] top-3 bottom-3 w-px bg-navy-comment/25" />
-
-        <div className="space-y-7">
-          {JOURNEY_DATA.map((item) => {
-            const dotColor =
-              item.category === 'NAVAL'
-                ? 'border-navy-gold bg-navy-gold/20 shadow-[0_0_10px_rgba(224,179,84,0.35)]'
-                : item.category === 'LEADERSHIP'
-                ? 'border-navy-cyan bg-navy-cyan/20 shadow-[0_0_10px_rgba(56,189,248,0.35)]'
-                : 'border-navy-blue bg-navy-blue/20';
-
-            const badgeColor =
-              item.category === 'NAVAL'
-                ? 'text-navy-gold border-navy-gold/30 bg-navy-gold/10'
-                : item.category === 'LEADERSHIP'
-                ? 'text-navy-cyan border-navy-cyan/30 bg-navy-cyan/10'
-                : 'text-navy-blue border-navy-blue/30 bg-navy-blue/10';
-
-            return (
-              <div key={item.id} className="relative pl-8 sm:pl-11 group">
-                {/* Timeline Dot */}
-                <div
-                  className={`absolute left-0 top-6 w-[15px] h-[15px] sm:w-[19px] sm:h-[19px] rounded-full border-2 transition-transform duration-200 group-hover:scale-110 ${dotColor}`}
-                />
-
-                <div className="glass rounded-xl p-6 sm:p-7 hover:border-navy-comment/30 transition-all duration-200">
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
-                    <div>
-                      <h3 className="font-mono font-bold text-base sm:text-lg text-navy-fg group-hover:text-navy-gold transition-colors">
-                        {item.organization}
-                      </h3>
-                      <p className="text-navy-cyan font-mono text-xs sm:text-sm mt-0.5">
-                        {item.role}
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2 shrink-0">
-                      <span className={`font-mono text-[10px] px-2.5 py-1 rounded-full border ${badgeColor}`}>
-                        {item.category}
-                      </span>
-                      <span className="font-mono text-xs text-navy-comment bg-navy-dark/50 px-2.5 py-1 rounded border border-navy-comment/15">
-                        {item.period}
-                      </span>
-                    </div>
-                  </div>
-
-                  {item.location && (
-                    <p className="font-mono text-[11px] text-navy-comment mb-3">
-                      ▸ {item.location}
-                    </p>
-                  )}
-
-                  <p className="text-navy-muted text-sm leading-relaxed mb-4">
-                    {item.summary}
-                  </p>
-
-                  {item.highlights && item.highlights.length > 0 && (
-                    <ul className="space-y-2 mb-5 pl-1">
-                      {item.highlights.map((highlight, idx) => (
-                        <li key={idx} className="flex items-start gap-2.5 text-sm text-navy-muted leading-relaxed">
-                          <span className="font-mono text-navy-gold mt-0.5 text-xs">›</span>
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  <div className="flex flex-wrap gap-2">
-                    {item.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-mono text-[11px] text-navy-comment bg-navy-comment/10 border border-navy-comment/15 px-2.5 py-0.5 rounded"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+    <section id="journey" className="pt-8 sm:pt-10 scroll-mt-20 lg:scroll-mt-6 space-y-4 sm:space-y-5">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
+        <div>
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-navy-comment/25 bg-navy-elevated font-mono text-[11px] text-navy-muted mb-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-navy-gold" />
+            Service &amp; Education
+          </span>
+          <h2 className="font-display font-bold text-2xl sm:text-3xl text-navy-fg tracking-tight">
+            PMA &amp; Naval{' '}
+            <span className="font-serif italic font-normal text-navy-gold">
+              Journey
+            </span>
+          </h2>
         </div>
+        <span className="font-mono text-[11px] sm:text-xs text-navy-comment">
+          COMMISSIONING // APRIL 2027
+        </span>
+      </div>
+
+      {/* Primary Flagship Card: PMA */}
+      {primary && (
+        <div className="bento-card rounded-2xl p-5 sm:p-8 border-navy-gold/30 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-56 h-56 bg-navy-gold/10 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="relative flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
+            <div>
+              <div className="inline-flex items-center gap-2 font-mono text-[10px] tracking-widest uppercase text-navy-gold font-semibold mb-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-navy-gold" />
+                {primary.category} · {primary.location}
+              </div>
+              <h3 className="font-display font-bold text-xl sm:text-2xl text-navy-fg leading-snug">
+                {primary.organization}
+              </h3>
+              <p className="text-sm text-navy-cyan font-medium mt-0.5">
+                {primary.role}
+              </p>
+            </div>
+            <span className="self-start shrink-0 font-mono text-[11px] px-3 py-1 rounded-full bg-navy-gold/10 border border-navy-gold/30 text-navy-gold font-medium">
+              {primary.period}
+            </span>
+          </div>
+
+          <p className="relative text-sm text-navy-muted leading-relaxed mb-5 max-w-2xl">
+            {primary.summary}
+          </p>
+
+          {primary.highlights && (
+            <div className="relative grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+              {primary.highlights.map((highlight, idx) => {
+                const [heading, ...rest] = highlight.split(':');
+                const body = rest.join(':').trim();
+                return (
+                  <div
+                    key={idx}
+                    className="rounded-xl p-4 bg-navy-elevated/75 border border-navy-comment/15"
+                  >
+                    <div className="font-mono text-[11px] text-navy-gold font-semibold mb-1.5">
+                      {heading}
+                    </div>
+                    <p className="text-xs text-navy-muted leading-relaxed">
+                      {body}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="relative flex flex-wrap gap-1.5 sm:gap-2">
+            {primary.tags.map((tag) => (
+              <span
+                key={tag}
+                className="font-mono text-[11px] px-2.5 py-1 rounded-full bg-navy-elevated border border-navy-comment/20 text-navy-muted"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Secondary Bento Row: AYL 2026 & PSHS-WVC */}
+      <div className="grid md:grid-cols-2 gap-3.5 sm:gap-4">
+        {secondary.map((item) => (
+          <div
+            key={item.id}
+            className="bento-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between hover:border-navy-cyan/35 transition-colors"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span
+                  className={`font-mono text-[10px] px-2.5 py-0.5 rounded-full border font-medium ${
+                    item.category === 'LEADERSHIP'
+                      ? 'text-navy-cyan border-navy-cyan/30 bg-navy-cyan/10'
+                      : 'text-navy-blue border-navy-blue/30 bg-navy-blue/10'
+                  }`}
+                >
+                  {item.category}
+                </span>
+                <span className="font-mono text-[11px] text-navy-comment">
+                  {item.period}
+                </span>
+              </div>
+
+              <h3 className="font-display font-bold text-lg text-navy-fg leading-snug">
+                {item.organization}
+              </h3>
+              <p className="text-xs font-mono text-navy-cyan mt-1">
+                {item.role}
+                {item.location ? ` · ${item.location}` : ''}
+              </p>
+
+              <p className="text-sm text-navy-muted leading-relaxed mt-3 mb-5">
+                {item.summary}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 pt-3 border-t border-navy-comment/10">
+              {item.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-navy-elevated border border-navy-comment/20 text-navy-muted"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

@@ -1,76 +1,61 @@
 import React from 'react';
-import { PROFILE, FOCUS_GROUPS } from '../constants';
+import { PROFILE, STATS } from '../constants';
 
 const About: React.FC = () => {
   return (
-    <section id="about" className="py-16 md:py-24 scroll-mt-20 border-t border-navy-comment/15">
-      <div className="flex items-center gap-3 mb-10">
-        <span className="font-mono text-xs text-navy-gold">01 //</span>
-        <h2 className="font-mono text-xl sm:text-2xl font-bold text-navy-fg tracking-tight">
-          ABOUT_ME
-        </h2>
-        <div className="flex-1 border-t border-navy-comment/15" />
+    <section id="about" className="pt-8 sm:pt-10 scroll-mt-20 lg:scroll-mt-6 space-y-4 sm:space-y-5">
+      {/* Editorial Biography Card */}
+      <div className="bento-card rounded-2xl p-5 sm:p-8">
+        <div className="grid md:grid-cols-12 gap-5 sm:gap-6 items-start">
+          {/* Left Pill Label */}
+          <div className="md:col-span-4 space-y-2.5 sm:space-y-3">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-navy-comment/25 bg-navy-elevated font-mono text-[11px] text-navy-muted">
+              <span className="w-1.5 h-1.5 rounded-full bg-navy-cyan" />
+              Biography
+            </span>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-navy-fg leading-tight">
+              Discipline Meets{' '}
+              <span className="font-serif italic font-normal text-navy-gold">
+                Curiosity
+              </span>
+            </h2>
+            <p className="font-mono text-[11px] text-navy-comment">
+              {PROFILE.location}
+            </p>
+          </div>
+
+          {/* Right Editorial Statement & Bio */}
+          <div className="md:col-span-8 space-y-4">
+            <p className="font-display text-base sm:text-xl font-medium text-navy-fg leading-relaxed">
+              {PROFILE.leadStatement}
+            </p>
+            <div className="space-y-3 text-sm sm:text-[15px] text-navy-muted leading-relaxed">
+              {PROFILE.bio.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div className="grid lg:grid-cols-12 gap-8 items-start">
-        {/* Bio Narrative */}
-        <div className="lg:col-span-7 glass rounded-xl p-6 sm:p-8 space-y-5">
-          <div className="font-mono text-xs text-navy-cyan tracking-wider">
-            // MISSION &amp; CURIOSITY
-          </div>
-          {PROFILE.bio.map((paragraph, idx) => (
-            <p key={idx} className="text-navy-muted text-sm sm:text-base leading-relaxed">
-              {paragraph}
-            </p>
-          ))}
-          <div className="pt-3 border-t border-navy-comment/15 flex flex-wrap gap-4 font-mono text-xs text-navy-comment">
-            <span>
-              <span className="text-navy-gold">LOC:</span> {PROFILE.location}
-            </span>
-            <span>
-              <span className="text-navy-cyan">TRACK:</span> {PROFILE.commission}
-            </span>
-          </div>
-        </div>
-
-        {/* Focus & Interests */}
-        <div className="lg:col-span-5 space-y-4">
-          {FOCUS_GROUPS.map((group) => (
-            <div
-              key={group.id}
-              className="glass rounded-xl p-5 sm:p-6 hover:border-navy-comment/30 transition-colors"
-            >
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="font-mono font-semibold text-sm text-navy-fg">
-                  {group.title}
-                </h3>
-                <span
-                  className={`font-mono text-[10px] px-2 py-0.5 rounded border ${
-                    group.accent === 'gold'
-                      ? 'text-navy-gold border-navy-gold/30 bg-navy-gold/10'
-                      : 'text-navy-cyan border-navy-cyan/30 bg-navy-cyan/10'
-                  }`}
-                >
-                  {group.code}
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className={`font-mono text-[11px] px-2.5 py-1 rounded-md border ${
-                      group.accent === 'gold'
-                        ? 'text-navy-fg border-navy-gold/20 bg-navy-gold/5'
-                        : 'text-navy-fg border-navy-cyan/20 bg-navy-cyan/5'
-                    }`}
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
+      {/* 4-Column Stat Bento Grid */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-3.5">
+        {STATS.map((stat) => (
+          <div
+            key={stat.label}
+            className="bento-card rounded-2xl p-4 sm:p-5 hover:border-navy-gold/35 transition-colors"
+          >
+            <div className="font-display font-bold text-2xl sm:text-3xl text-navy-fg tracking-tight">
+              {stat.value}
             </div>
-          ))}
-        </div>
+            <div className="text-xs font-semibold text-navy-cyan mt-1.5 sm:mt-2">
+              {stat.label}
+            </div>
+            <div className="text-[11px] text-navy-comment mt-0.5 leading-snug">
+              {stat.sublabel}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

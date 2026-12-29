@@ -1,157 +1,228 @@
-import React, { useEffect, useState } from 'react';
-import { PROFILE } from '../constants';
+import React from 'react';
+import { PROFILE, AFFILIATIONS, FOCUS_PILLS } from '../constants';
+import { FocusPill } from '../types';
 
-const TypewriterLine: React.FC<{ text: string; delay?: number }> = ({ text, delay = 36 }) => {
-  const [displayed, setDisplayed] = useState('');
-
-  useEffect(() => {
-    let i = 0;
-    const interval = setInterval(() => {
-      setDisplayed(text.slice(0, i + 1));
-      i++;
-      if (i >= text.length) clearInterval(interval);
-    }, delay);
-    return () => clearInterval(interval);
-  }, [text, delay]);
-
-  return (
-    <>
-      {displayed}
-      <span className="animate-cursor-blink text-navy-gold">_</span>
-    </>
-  );
+const PillIcon: React.FC<{ icon: FocusPill['icon'] }> = ({ icon }) => {
+  switch (icon) {
+    case 'ai':
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
+        </svg>
+      );
+    case 'anchor':
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="5" r="2.5" />
+          <line x1="12" y1="7.5" x2="12" y2="21" />
+          <path d="M5 12H2a10 10 0 0 0 20 0h-3" />
+        </svg>
+      );
+    case 'radar':
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="4" />
+          <line x1="12" y1="12" x2="18.5" y2="5.5" />
+        </svg>
+      );
+    case 'chip':
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="6" y="6" width="12" height="12" rx="2" />
+          <rect x="9" y="9" width="6" height="6" />
+          <line x1="9" y1="2" x2="9" y2="6" />
+          <line x1="15" y1="2" x2="15" y2="6" />
+          <line x1="9" y1="18" x2="9" y2="22" />
+          <line x1="15" y1="18" x2="15" y2="22" />
+          <line x1="2" y1="9" x2="6" y2="9" />
+          <line x1="2" y1="15" x2="6" y2="15" />
+          <line x1="18" y1="9" x2="22" y2="9" />
+          <line x1="18" y1="15" x2="22" y2="15" />
+        </svg>
+      );
+  }
 };
 
 const Hero: React.FC = () => {
-  const telemetryRows = [
-    { label: 'ACADEMY', value: 'Philippine Military Academy' },
-    { label: 'GRADUATION', value: PROFILE.graduation },
-    { label: 'COMMISSION', value: PROFILE.commission },
-    { label: 'HOMETOWN', value: 'Pavia, Iloilo, PH' },
-    { label: 'INTEREST', value: 'AI Tools, Workflows & Tech' },
-  ];
-
   return (
-    <section id="hero" className="pt-14 pb-20 md:pt-24 md:pb-28 relative">
-      {/* Subtle ambient glow */}
-      <div className="absolute -top-12 -left-16 w-72 h-72 bg-navy-cyan/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-16 right-0 w-64 h-64 bg-navy-gold/10 rounded-full blur-3xl pointer-events-none" />
+    <section id="hero" className="space-y-4 sm:space-y-5 scroll-mt-20 lg:scroll-mt-6">
+      {/* Main Hero Bento Card */}
+      <div className="bento-card naval-grid rounded-2xl p-5 sm:p-8 md:p-10 relative overflow-hidden">
+        {/* Ambient Naval Spotlights */}
+        <div className="absolute -top-24 -left-16 w-72 h-72 rounded-full bg-navy-cyan/15 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 right-0 w-72 h-72 rounded-full bg-navy-gold/10 blur-3xl pointer-events-none" />
 
-      <div className="grid lg:grid-cols-12 gap-10 items-center relative">
-        {/* Left Column: Primary Identity */}
-        <div className="lg:col-span-7 animate-fade-in">
-          <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full glass border border-navy-gold/25 mb-6">
-            <span className="w-2 h-2 rounded-full bg-navy-green animate-pulse" />
-            <span className="font-mono text-[11px] tracking-widest text-navy-gold">
-              {PROFILE.status}
-            </span>
+        {/* Top Bar inside Hero Card */}
+        <div className="relative flex flex-wrap items-center justify-between gap-2 mb-6 sm:mb-8">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-elevated border border-navy-comment/20 font-mono text-[10px] sm:text-[11px] text-navy-cyan font-medium">
+            <span className="w-1.5 h-1.5 rounded-full bg-navy-green animate-pulse" />
+            <span>DOSSIER // {PROFILE.brand}</span>
           </div>
-
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-navy-fg leading-[1.1] mb-4">
-            {PROFILE.fullName}
-          </h1>
-
-          <div className="font-mono text-sm sm:text-base md:text-lg text-navy-cyan mb-6 min-h-[1.75rem]">
-            <TypewriterLine text="Future Philippine Navy Ensign · AI Hobbyist" />
-          </div>
-
-          <p className="text-navy-muted text-base sm:text-lg leading-relaxed max-w-2xl mb-9">
-            {PROFILE.tagline}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3.5">
-            <a
-              href="#experiments"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg font-mono text-xs sm:text-sm font-medium bg-navy-gold/15 border border-navy-gold/40 text-navy-gold hover:bg-navy-gold/25 hover:border-navy-gold/60 transition-all duration-200"
-            >
-              <span>EXPLORE_AI_EXPERIMENTS</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg font-mono text-xs sm:text-sm glass text-navy-fg hover:text-navy-cyan hover:border-navy-cyan/40 transition-all duration-200"
-            >
-              <span>CONNECT_WITH_ME</span>
-            </a>
-          </div>
+          <span className="font-mono text-[10px] sm:text-[11px] text-navy-comment">
+            {PROFILE.coordinates} · {PROFILE.locationShort.toUpperCase()}
+          </span>
         </div>
 
-        {/* Right Column: Tactical Dossier Terminal Card */}
-        <div className="lg:col-span-5 animate-fade-in">
-          <div className="glass rounded-xl overflow-hidden border border-navy-comment/20 shadow-2xl">
-            {/* Terminal Chrome */}
-            <div className="px-4 py-3 border-b border-navy-comment/15 bg-navy-dark/50 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-navy-red/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-navy-gold/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-navy-green/80" />
-                <span className="ml-2 font-mono text-[11px] text-navy-comment">
-                  dossier://palero.navy
-                </span>
+        {/* Hero Split Grid */}
+        <div className="relative grid md:grid-cols-12 gap-7 md:gap-6 items-center">
+          {/* Left: Portrait with Orbital Arc & Rotating Naval Emblem */}
+          <div className="md:col-span-5 flex justify-center md:justify-start">
+            <div className="relative w-44 h-44 sm:w-56 sm:h-56 md:w-60 md:h-60 flex items-center justify-center">
+              {/* Outer Tactical Arc */}
+              <div className="absolute inset-0 rounded-full border border-dashed border-navy-cyan/35" />
+              <div className="absolute inset-2.5 sm:inset-3 rounded-full border border-navy-gold/30" />
+
+              {/* Portrait Frame */}
+              <div className="relative w-32 h-32 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-b from-navy-cyan/60 via-navy-surface to-navy-gold/55 shadow-[0_12px_32px_rgba(11,22,44,0.22)]">
+                <img
+                  src="/profile.jpg"
+                  alt={PROFILE.fullName}
+                  className="w-full h-full rounded-full object-cover"
+                />
               </div>
-              <span className="font-mono text-[10px] text-navy-cyan/80">
-                {PROFILE.coordinates}
+
+              {/* Rotating Naval Stamp Badge */}
+              <div className="absolute -top-1 -right-1 sm:top-0 sm:right-0 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-navy-surface border border-navy-gold/45 shadow-md flex items-center justify-center">
+                <svg
+                  viewBox="0 0 100 100"
+                  className="w-full h-full p-1 animate-spin-slow text-navy-gold"
+                >
+                  <defs>
+                    <path
+                      id="cadetStampPath"
+                      d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+                    />
+                  </defs>
+                  <text className="fill-current font-mono text-[9.5px] tracking-[2.4px] uppercase font-semibold">
+                    <textPath href="#cadetStampPath">
+                      • PH NAVY 2027 • PMA CADET •
+                    </textPath>
+                  </text>
+                </svg>
+                <div className="absolute w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-navy-gold/15 border border-navy-gold/40 flex items-center justify-center text-navy-gold">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7" />
+                    <polyline points="7 7 17 7 17 17" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Editorial Display Name & Pill CTA */}
+          <div className="md:col-span-7 text-center md:text-left">
+            <p className="text-xs sm:text-sm text-navy-muted mb-1.5 font-medium">
+              Hi there, I&apos;m
+            </p>
+            <h1 className="font-display font-bold text-3xl sm:text-5xl lg:text-[3.35rem] text-navy-fg tracking-tight leading-[1.06]">
+              {PROFILE.firstName}
+              <span className="block font-serif italic font-normal text-4xl sm:text-6xl lg:text-[3.9rem] text-navy-cyan leading-[1.04] mt-0.5">
+                {PROFILE.lastName}
+              </span>
+            </h1>
+
+            {/* Compact Square-Dot Metadata */}
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1.5 mt-4 sm:mt-5 text-xs text-navy-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 bg-navy-gold rounded-[2px]" />
+                PMA Cadet (Class of 2027)
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 bg-navy-cyan rounded-[2px]" />
+                AI Hobbyist
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 bg-navy-green rounded-[2px]" />
+                Based in {PROFILE.locationShort}
               </span>
             </div>
 
-            {/* Telemetry Content */}
-            <div className="p-5 font-mono text-xs space-y-4">
-              {/* Cadet Avatar Header */}
-              <div className="flex items-center gap-4 pb-4 border-b border-navy-comment/15">
-                <div className="relative shrink-0">
-                  <img
-                    src="/profile.jpg"
-                    alt={PROFILE.fullName}
-                    className="w-20 h-20 rounded-xl object-cover border-2 border-navy-gold/50 shadow-[0_0_20px_rgba(224,179,84,0.2)]"
-                  />
-                  <span
-                    className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-navy-green border-2 border-navy-bg"
-                    title="Active Cadet"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-[10px] tracking-widest text-navy-gold uppercase">
-                    CADET_ID // 2027
-                  </div>
-                  <div className="font-sans font-bold text-base text-navy-fg truncate mt-0.5">
-                    {PROFILE.fullName}
-                  </div>
-                  <div className="text-[11px] text-navy-cyan mt-0.5">
-                    @{PROFILE.githubHandle}
-                  </div>
-                </div>
+            {/* Signature Pill CTA + Circular Arrow Pair */}
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5 mt-6 sm:mt-7">
+              <div className="inline-flex items-center gap-2">
+                <a
+                  href="#experiments"
+                  className="inline-flex items-center px-5 sm:px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-navy-cyan text-navy-btnfg hover:brightness-110 transition-all shadow-[0_8px_22px_rgba(3,105,161,0.25)]"
+                >
+                  Explore AI Lab
+                </a>
+                <a
+                  href="#experiments"
+                  aria-label="Go to AI Lab"
+                  className="w-11 h-11 rounded-full bg-navy-cyan text-navy-btnfg flex items-center justify-center hover:scale-105 transition-transform shadow-[0_8px_22px_rgba(3,105,161,0.22)] shrink-0"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7" />
+                    <polyline points="7 7 17 7 17 17" />
+                  </svg>
+                </a>
               </div>
-
-              <div className="text-navy-comment">
-                <span className="text-navy-green mr-2">$</span>
-                <span>cat cadet_profile.txt</span>
-              </div>
-
-              <div className="space-y-2.5 pt-1">
-                {telemetryRows.map((row) => (
-                  <div
-                    key={row.label}
-                    className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 border-b border-navy-comment/10 pb-2 last:border-b-0 last:pb-0"
-                  >
-                    <span className="text-navy-comment text-[11px] shrink-0">
-                      {row.label}
-                    </span>
-                    <span className="text-navy-fg sm:text-right font-medium">
-                      {row.value}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="pt-2 border-t border-navy-comment/15 flex items-center justify-between text-[11px] text-navy-comment">
-                <span>ROLE_MODE</span>
-                <span className="text-navy-cyan">CADET + AI_HOBBYIST</span>
-              </div>
+              <a
+                href="#contact"
+                className="inline-flex items-center px-5 py-3 rounded-full text-xs sm:text-sm font-medium border border-navy-comment/25 bg-navy-surface text-navy-fg hover:border-navy-gold/50 hover:text-navy-gold transition-colors"
+              >
+                Connect with Me
+              </a>
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Affiliations Strip */}
+      <div className="bento-card rounded-2xl px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+        <span className="font-mono text-[10px] tracking-widest uppercase text-navy-comment shrink-0">
+          Affiliations:
+        </span>
+        <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-1.5">
+          {AFFILIATIONS.map((item) => (
+            <span
+              key={item}
+              className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-wider text-navy-muted hover:text-navy-gold transition-colors cursor-default"
+            >
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* 2x2 Core Focus Bento Cards */}
+      <div className="grid sm:grid-cols-2 gap-3.5">
+        {FOCUS_PILLS.map((pill) => (
+          <div
+            key={pill.id}
+            className="bento-card rounded-2xl p-4 sm:p-5 flex items-start sm:items-center justify-between gap-3 hover:border-navy-cyan/35 transition-all duration-200 group"
+          >
+            <div className="flex items-start sm:items-center gap-3 min-w-0">
+              <div
+                className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl shrink-0 flex items-center justify-center border ${
+                  pill.accent === 'cyan'
+                    ? 'bg-navy-cyan/10 border-navy-cyan/25 text-navy-cyan'
+                    : 'bg-navy-gold/10 border-navy-gold/25 text-navy-gold'
+                }`}
+              >
+                <PillIcon icon={pill.icon} />
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-display font-semibold text-sm sm:text-base text-navy-fg leading-snug group-hover:text-navy-cyan transition-colors">
+                  {pill.title}
+                </h3>
+                <p className="text-xs text-navy-muted leading-snug mt-0.5">
+                  {pill.subtitle}
+                </p>
+              </div>
+            </div>
+            <span
+              className={`shrink-0 font-mono text-[10px] px-2.5 py-1 rounded-full border font-medium ${
+                pill.accent === 'cyan'
+                  ? 'text-navy-cyan border-navy-cyan/25 bg-navy-cyan/5'
+                  : 'text-navy-gold border-navy-gold/25 bg-navy-gold/5'
+              }`}
+            >
+              {pill.tag}
+            </span>
+          </div>
+        ))}
       </div>
     </section>
   );
