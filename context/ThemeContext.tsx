@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-type Theme = 'tokyo' | 'latte';
+type Theme = 'dark' | 'light';
 
 interface ThemeContextType {
   theme: Theme;
@@ -10,19 +10,26 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>('tokyo');
+  const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = window.localStorage.getItem('palero-theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    }
+    return 'dark';
+  });
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'latte') {
-      root.classList.add('latte-theme');
+    if (theme === 'light') {
+      root.classList.add('daylight-theme');
     } else {
-      root.classList.remove('latte-theme');
+      root.classList.remove('daylight-theme');
     }
+    window.localStorage.setItem('palero-theme', theme);
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme(prev => prev === 'tokyo' ? 'latte' : 'tokyo');
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
   return (

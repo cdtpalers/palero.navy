@@ -1,35 +1,29 @@
-export interface Job {
+export interface JourneyItem {
   id: string;
-  title: string;
-  company: string;
+  role: string;
+  organization: string;
   period: string;
-  description: string;
-  type: 'MILITARY' | 'CODING';
-  skills: string[];
+  location?: string;
+  category: 'NAVAL' | 'LEADERSHIP' | 'EDUCATION';
+  summary: string;
+  highlights?: string[];
+  tags: string[];
 }
 
-export interface Project {
+export interface ExperimentItem {
   id: string;
   title: string;
+  category: 'AI_WORKFLOW' | 'DATA_ML' | 'HARDWARE' | 'GEOSPATIAL';
+  status: 'ACTIVE' | 'COMPLETED' | 'EXPLORATION';
   description: string;
-  stack: string[];
+  tools: string[];
   link?: string;
-  status: 'DEPLOYED' | 'CLASSIFIED' | 'IN_PROGRESS';
 }
 
-export interface EducationItem {
+export interface FocusGroup {
   id: string;
-  degree: string;
-  institution: string;
-  year: string;
-  details: string;
-  type: 'ACADEMIC' | 'MILITARY_CERT';
-}
-
-export enum Page {
-  HOME = '/',
-  CAREER = '/career',
-  WORK = '/work',
-  EDUCATION = '/education',
-  TRAINING = '/training',
+  title: string;
+  code: string;
+  accent: 'gold' | 'cyan';
+  items: string[];
 }
