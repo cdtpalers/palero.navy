@@ -12,6 +12,135 @@ const FILTERS: { label: string; value: FilterType }[] = [
   { label: 'Geospatial', value: 'GEOSPATIAL' },
 ];
 
+const ToolkitLogo: React.FC<{ id: string }> = ({ id }) => {
+  switch (id) {
+    case 't-antigravity':
+      // Sleek Antigravity levitating delta + orbital spark
+      return (
+        <svg viewBox="0 0 48 48" className="w-11 h-11 sm:w-12 sm:h-12" aria-hidden="true">
+          <defs>
+            <linearGradient id="ag-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#38BDF8" />
+              <stop offset="55%" stopColor="#2563EB" />
+              <stop offset="100%" stopColor="#7C3AED" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M24 7L9 38.5C8.3 39.9 9.7 41.3 11.1 40.6L20.5 35.8C22.7 34.7 25.3 34.7 27.5 35.8L36.9 40.6C38.3 41.3 39.7 39.9 39 38.5L24 7Z"
+            fill="url(#ag-grad)"
+          />
+          <path
+            d="M24 16.5L17.5 30.2L24 27.3L30.5 30.2L24 16.5Z"
+            fill="#FFFFFF"
+            fillOpacity="0.9"
+          />
+          <ellipse
+            cx="24"
+            cy="28"
+            rx="17"
+            ry="5.5"
+            transform="rotate(-14 24 28)"
+            fill="none"
+            stroke="#38BDF8"
+            strokeWidth="1.8"
+            strokeOpacity="0.75"
+          />
+        </svg>
+      );
+
+    case 't-gemini':
+      // Google Gemini 4-point gradient sparkle
+      return (
+        <svg viewBox="0 0 48 48" className="w-11 h-11 sm:w-12 sm:h-12" aria-hidden="true">
+          <defs>
+            <linearGradient id="gemini-grad" x1="12%" y1="12%" x2="88%" y2="88%">
+              <stop offset="0%" stopColor="#1C7ED6" />
+              <stop offset="45%" stopColor="#4F46E5" />
+              <stop offset="80%" stopColor="#9333EA" />
+              <stop offset="100%" stopColor="#EC4899" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M24 4C24.8 14.5 33.5 23.2 44 24C33.5 24.8 24.8 33.5 24 44C23.2 33.5 14.5 24.8 4 24C14.5 23.2 23.2 14.5 24 4Z"
+            fill="url(#gemini-grad)"
+          />
+        </svg>
+      );
+
+    case 't-python':
+      // Classic Python dual-snake emblem (Blue + Gold)
+      return (
+        <svg viewBox="0 0 48 48" className="w-11 h-11 sm:w-12 sm:h-12" aria-hidden="true">
+          <path
+            d="M23.8 6C15.7 6 16.3 9.5 16.3 9.5L16.3 13.1H24.1V14.3H13.2C13.2 14.3 8 13.7 8 21.9C8 30.1 12.6 29.8 12.6 29.8H15.3V26C15.3 26 15.1 21.4 19.8 21.4H27.4C27.4 21.4 31.7 21.5 31.7 17.3V10.3C31.7 10.3 32.4 6 23.8 6ZM19.6 8.5C20.4 8.5 21 9.1 21 9.9C21 10.7 20.4 11.3 19.6 11.3C18.8 11.3 18.2 10.7 18.2 9.9C18.2 9.1 18.8 8.5 19.6 8.5Z"
+            fill="#3776AB"
+          />
+          <path
+            d="M24.2 42C32.3 42 31.7 38.5 31.7 38.5L31.7 34.9H23.9V33.7H34.8C34.8 33.7 40 34.3 40 26.1C40 17.9 35.4 18.2 35.4 18.2H32.7V22C32.7 22 32.9 26.6 28.2 26.6H20.6C20.6 26.6 16.3 26.5 16.3 30.7V37.7C16.3 37.7 15.6 42 24.2 42ZM28.4 39.5C27.6 39.5 27 38.9 27 38.1C27 37.3 27.6 36.7 28.4 36.7C29.2 36.7 29.8 37.3 29.8 38.1C29.8 38.9 29.2 39.5 28.4 39.5Z"
+            fill="#F5B82E"
+          />
+        </svg>
+      );
+
+    case 't-qgis':
+      // Recognizable QGIS green Q + directional arrow
+      return (
+        <svg viewBox="0 0 48 48" className="w-11 h-11 sm:w-12 sm:h-12" aria-hidden="true">
+          <defs>
+            <linearGradient id="qgis-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#93B023" />
+              <stop offset="100%" stopColor="#4E8A2B" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M23.5 8C14.9 8 8 14.9 8 23.5C8 32.1 14.9 39 23.5 39C26.7 39 29.7 38 32.1 36.4L27.6 31.9C26.4 32.5 25 32.8 23.5 32.8C18.4 32.8 14.2 28.6 14.2 23.5C14.2 18.4 18.4 14.2 23.5 14.2C28.6 14.2 32.8 18.4 32.8 23.5C32.8 25 32.5 26.4 31.9 27.6L36.4 32.1C38 29.7 39 26.7 39 23.5C39 14.9 32.1 8 23.5 8Z"
+            fill="url(#qgis-grad)"
+          />
+          <path
+            d="M24 24L39.5 39.5L40 32.5L35 32.5L27.5 24H24Z"
+            fill="#EE7913"
+          />
+          <path
+            d="M24 24L32.5 27.5L32.5 35L39.5 39.5L24 24Z"
+            fill="#F5A623"
+          />
+        </svg>
+      );
+
+    case 't-esp32':
+      // Iconic Arduino Teal infinity loop with - and +
+      return (
+        <svg viewBox="0 0 48 48" className="w-11 h-11 sm:w-12 sm:h-12" aria-hidden="true">
+          <path
+            d="M15.2 16C10.7 16 7 19.6 7 24C7 28.4 10.7 32 15.2 32C19.5 32 21.8 28.8 24 25.3C26.2 28.8 28.5 32 32.8 32C37.3 32 41 28.4 41 24C41 19.6 37.3 16 32.8 16C28.5 16 26.2 19.2 24 22.7C21.8 19.2 19.5 16 15.2 16Z"
+            fill="none"
+            stroke="#00979D"
+            strokeWidth="4.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <line x1="12.2" y1="24" x2="17.2" y2="24" stroke="#00979D" strokeWidth="2.4" strokeLinecap="round" />
+          <line x1="30.8" y1="24" x2="35.8" y2="24" stroke="#00979D" strokeWidth="2.4" strokeLinecap="round" />
+          <line x1="33.3" y1="21.5" x2="33.3" y2="26.5" stroke="#00979D" strokeWidth="2.4" strokeLinecap="round" />
+        </svg>
+      );
+
+    default:
+      // Naval Navigation Brass Compass Rose + Anchor
+      return (
+        <svg viewBox="0 0 48 48" className="w-11 h-11 sm:w-12 sm:h-12" aria-hidden="true">
+          <circle cx="24" cy="24" r="16.5" fill="none" stroke="#C89328" strokeWidth="2" strokeDasharray="3 2.5" />
+          <circle cx="24" cy="24" r="11.5" fill="none" stroke="#0369A1" strokeWidth="1.6" strokeOpacity="0.65" />
+          <polygon points="24,6 27.2,20.8 24,24 20.8,20.8" fill="#C89328" />
+          <polygon points="24,42 27.2,27.2 24,24 20.8,27.2" fill="#0369A1" />
+          <polygon points="6,24 20.8,20.8 24,24 20.8,27.2" fill="#0369A1" fillOpacity="0.7" />
+          <polygon points="42,24 27.2,20.8 24,24 27.2,27.2" fill="#C89328" fillOpacity="0.7" />
+          <circle cx="24" cy="24" r="3" fill="#FFFFFF" stroke="#C89328" strokeWidth="2" />
+        </svg>
+      );
+  }
+};
+
 const Experiments: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<FilterType>('ALL');
   const [expandedId, setExpandedId] = useState<string>(EXPERIMENTS_DATA[0].id);
@@ -191,34 +320,64 @@ const Experiments: React.FC = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-3.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
           {TOOLKIT_ITEMS.map((tool) => {
-            const ringStyle =
+            const accentStyles =
               tool.accent === 'cyan'
-                ? 'border-navy-cyan/45 text-navy-cyan'
+                ? {
+                    ring: 'border-navy-cyan/45',
+                    glow: 'bg-navy-cyan/10',
+                    badge: 'text-navy-cyan border-navy-cyan/25 bg-navy-cyan/5',
+                  }
                 : tool.accent === 'gold'
-                ? 'border-navy-gold/45 text-navy-gold'
+                ? {
+                    ring: 'border-navy-gold/45',
+                    glow: 'bg-navy-gold/10',
+                    badge: 'text-navy-gold border-navy-gold/25 bg-navy-gold/5',
+                  }
                 : tool.accent === 'green'
-                ? 'border-navy-green/45 text-navy-green'
-                : 'border-navy-blue/45 text-navy-blue';
+                ? {
+                    ring: 'border-navy-green/45',
+                    glow: 'bg-navy-green/10',
+                    badge: 'text-navy-green border-navy-green/25 bg-navy-green/5',
+                  }
+                : {
+                    ring: 'border-navy-blue/45',
+                    glow: 'bg-navy-blue/10',
+                    badge: 'text-navy-blue border-navy-blue/25 bg-navy-blue/5',
+                  };
 
             return (
               <div
                 key={tool.id}
-                className="bento-card rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center hover:border-navy-cyan/35 transition-all group"
+                className="bento-card rounded-2xl p-4 sm:p-5 relative overflow-hidden flex flex-col items-center text-center hover:border-navy-cyan/40 hover:-translate-y-0.5 transition-all duration-200 group"
               >
-                {/* Dashed Orbital Radar Circle */}
+                {/* Soft Radial Glow */}
                 <div
-                  className={`w-24 h-24 sm:w-28 sm:h-28 rounded-full border border-dashed flex flex-col items-center justify-center px-2.5 sm:px-3 bg-navy-elevated/60 group-hover:scale-105 transition-transform duration-300 ${ringStyle}`}
+                  className={`pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-28 h-28 rounded-full blur-2xl opacity-70 group-hover:opacity-100 transition-opacity ${accentStyles.glow}`}
+                />
+
+                {/* Top Category Chip */}
+                <span
+                  className={`relative font-mono text-[9px] tracking-widest uppercase font-semibold px-2.5 py-0.5 rounded-full border mb-3.5 ${accentStyles.badge}`}
                 >
-                  <span className="font-mono text-[8.5px] sm:text-[9px] tracking-widest uppercase font-semibold opacity-90 mb-1">
-                    {tool.ringLabel}
-                  </span>
-                  <span className="font-display font-bold text-xs sm:text-sm text-navy-fg leading-snug">
-                    {tool.name}
-                  </span>
+                  {tool.ringLabel}
+                </span>
+
+                {/* Dashed Orbital Radar Circle with Vector Logo */}
+                <div
+                  className={`relative w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-dashed flex items-center justify-center bg-navy-elevated/70 group-hover:scale-105 transition-transform duration-300 ${accentStyles.ring}`}
+                >
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-navy-surface border border-navy-comment/15 shadow-sm flex items-center justify-center">
+                    <ToolkitLogo id={tool.id} />
+                  </div>
                 </div>
-                <span className="text-[11px] text-navy-muted mt-2.5 sm:mt-3 font-medium leading-snug">
+
+                {/* Tool Name & Role */}
+                <h3 className="relative font-display font-bold text-sm sm:text-base text-navy-fg mt-3.5 leading-snug group-hover:text-navy-cyan transition-colors">
+                  {tool.name}
+                </h3>
+                <span className="relative text-[11px] text-navy-muted mt-0.5 leading-snug">
                   {tool.role}
                 </span>
               </div>
