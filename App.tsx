@@ -11,7 +11,7 @@ import { PROFILE } from './constants';
 const App: React.FC = () => {
   return (
     <ThemeProvider>
-      <div className="min-h-screen overflow-x-hidden bg-navy-bg text-navy-fg font-sans selection:bg-navy-cyan/25 selection:text-navy-fg transition-colors duration-250">
+      <div className="min-h-screen overflow-x-clip bg-navy-bg text-navy-fg font-sans selection:bg-navy-cyan/25 selection:text-navy-fg transition-colors duration-250">
         {/* Framed Bento Dashboard Layout */}
         <div className="max-w-[1280px] mx-auto lg:px-6 lg:py-6 flex flex-col lg:flex-row gap-4 lg:gap-6">
           <Sidebar />
