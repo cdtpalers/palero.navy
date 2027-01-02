@@ -44,3 +44,36 @@ export interface ToolkitItem {
   ringLabel: string;
   accent: 'cyan' | 'gold' | 'green' | 'blue';
 }
+
+export interface CredentialItem {
+  id: string;
+  title: string;
+  issuer: string;
+  platform: string;
+  issuedDate: string;
+  credentialId: string;
+  verifyUrl: string;
+  focus: string;
+}
+
+export interface LanguageStat {
+  name: string;
+  percent: number;
+  colorClass: string;
+  dotClass: string;
+}
+
+export interface GitHubWrappedData {
+  year: string;
+  handle: string;
+  percentile: string;
+  powerLevel: string;
+  commits: number;
+  streakDays: number;
+  activeDays: number;
+  bestMonth: string;
+  bestDay: string;
+  monthlyActivity: number[];
+  languages: LanguageStat[];
+  snapshotImage: string;
+}

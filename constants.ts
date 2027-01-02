@@ -1,4 +1,12 @@
-import { JourneyItem, ExperimentItem, StatCard, FocusPill, ToolkitItem } from './types';
+import {
+  JourneyItem,
+  ExperimentItem,
+  StatCard,
+  FocusPill,
+  ToolkitItem,
+  CredentialItem,
+  GitHubWrappedData,
+} from './types';
 
 export const PROFILE = {
   firstName: 'Martin Simon',
@@ -143,6 +151,51 @@ export const TOOLKIT_ITEMS: ToolkitItem[] = [
   { id: 't-esp32', name: 'Arduino / ESP32', role: 'Sensor Prototypes', ringLabel: 'HARDWARE', accent: 'cyan' },
   { id: 't-naval', name: 'Naval Navigation', role: 'Voyage & Maneuvering', ringLabel: 'MARITIME', accent: 'gold' },
 ];
+
+export const CREDENTIALS_DATA: CredentialItem[] = [
+  {
+    id: 'cert-ai-fundamentals',
+    title: 'AI Fundamentals',
+    issuer: 'Google',
+    platform: 'Coursera',
+    issuedDate: 'Dec 28, 2026',
+    credentialId: 'ZMAX1KW657LT',
+    verifyUrl: 'https://coursera.org/verify/ZMAX1KW657LT',
+    focus: 'Core AI concepts, capabilities, and responsible application',
+  },
+  {
+    id: 'cert-ai-brainstorming',
+    title: 'AI for Brainstorming and Planning',
+    issuer: 'Google',
+    platform: 'Coursera',
+    issuedDate: 'Dec 29, 2026',
+    credentialId: 'P6K1FJM1AFR7',
+    verifyUrl: 'https://coursera.org/verify/P6K1FJM1AFR7',
+    focus: 'Structured ideation, strategic planning, and practical AI workflows',
+  },
+];
+
+export const GITHUB_WRAPPED_2026: GitHubWrappedData = {
+  year: '2026',
+  handle: 'cdtpalers',
+  percentile: 'Top 50%',
+  powerLevel: 'Adventurer',
+  commits: 142,
+  streakDays: 3,
+  activeDays: 48,
+  bestMonth: 'July',
+  bestDay: 'Tue',
+  // Visual month cadence reflecting the 2026 git-wrapped bar profile (peak in July)
+  monthlyActivity: [8, 24, 8, 8, 8, 8, 100, 44, 24, 10, 10, 10],
+  languages: [
+    { name: 'TypeScript', percent: 34, colorClass: 'bg-navy-cyan', dotClass: 'bg-navy-cyan' },
+    { name: 'Python', percent: 34, colorClass: 'bg-navy-gold', dotClass: 'bg-navy-gold' },
+    { name: 'JavaScript', percent: 26, colorClass: 'bg-navy-blue', dotClass: 'bg-navy-blue' },
+    { name: 'CSS', percent: 5, colorClass: 'bg-navy-green', dotClass: 'bg-navy-green' },
+    { name: 'HTML', percent: 1, colorClass: 'bg-navy-comment', dotClass: 'bg-navy-comment' },
+  ],
+  snapshotImage: '/git-wrapped-2026.png',
+};
 
 export const JOURNEY_DATA: JourneyItem[] = [
   {

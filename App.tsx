@@ -3,6 +3,7 @@ import Sidebar from './components/Sidebar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Experiments from './components/Experiments';
+import Credentials from './components/Credentials';
 import Journey from './components/Journey';
 import Contact from './components/Contact';
 import { ThemeProvider } from './context/ThemeContext';
@@ -21,6 +22,7 @@ const App: React.FC = () => {
               <Hero />
               <About />
               <Experiments />
+              <Credentials />
               <Journey />
               <Contact />
             </main>

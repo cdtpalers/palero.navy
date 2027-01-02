@@ -7,6 +7,7 @@ const NAV_LINKS = [
   { id: 'about', label: 'Biography', href: '#about' },
   { id: 'experiments', label: 'AI & Tech Lab', href: '#experiments' },
   { id: 'toolkit', label: 'Toolkit', href: '#toolkit' },
+  { id: 'credentials', label: 'Credentials', href: '#credentials' },
   { id: 'journey', label: 'PMA Journey', href: '#journey' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
@@ -42,6 +43,13 @@ const NavIcon: React.FC<{ id: string }> = ({ id }) => {
           <line x1="12" y1="19" x2="12" y2="21" />
           <line x1="3" y1="12" x2="5" y2="12" />
           <line x1="19" y1="12" x2="21" y2="12" />
+        </svg>
+      );
+    case 'credentials':
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="8" r="6" />
+          <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
         </svg>
       );
     case 'journey':
