@@ -344,7 +344,7 @@ const Credentials: React.FC = () => {
           onClick={() => setShowSnapshot(false)}
         >
           <div
-            className="relative max-w-sm w-full rounded-2xl overflow-hidden border border-navy-comment/30 bg-[#050a14] shadow-2xl"
+            className="relative max-w-sm w-full rounded-2xl overflow-hidden border border-navy-comment/30 bg-[#16161e] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">

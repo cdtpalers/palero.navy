@@ -174,7 +174,7 @@ const Sidebar: React.FC = () => {
             </a>
             <button
               onClick={toggleTheme}
-              title={theme === 'dark' ? 'Switch to Daylight Mode' : 'Switch to Tactical Dark Mode'}
+              title={theme === 'dark' ? 'Switch to Daylight Mode' : 'Switch to Tokyo Night Dark Mode'}
               aria-label="Toggle theme"
               className="w-9 h-9 rounded-full border border-navy-comment/20 bg-navy-elevated flex items-center justify-center text-navy-muted hover:text-navy-gold hover:border-navy-gold/40 transition-colors"
             >
@@ -295,7 +295,7 @@ const Sidebar: React.FC = () => {
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to Daylight Mode' : 'Switch to Tactical Dark Mode'}
+            aria-label={theme === 'dark' ? 'Switch to Daylight Mode' : 'Switch to Tokyo Night Dark Mode'}
             className="w-10 h-10 rounded-xl border border-navy-comment/20 bg-navy-elevated/70 flex items-center justify-center text-navy-muted hover:text-navy-gold transition-colors"
           >
             {theme === 'dark' ? (

@@ -15,53 +15,55 @@
     rel="stylesheet">
   <style>
     :root {
-      /* Tech Navy Military (Dark Mode) */
-      --bg: #050a14;
-      --bg-shell: #08101e;
-      --bg-surface: #0d172a;
-      --bg-elevated: #122038;
-      --bg-dark: #040810;
-      --fg: #f1f5f9;
-      --fg-muted: #94a3b8;
-      --comment: #64748b;
-      --gold: #e0b354;
-      --cyan: #38bdf8;
-      --blue: #60a5fa;
-      --green: #34d399;
-      --red: #f87171;
-      --btn-fg: #050a14;
-      --border-subtle: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(56, 189, 248, 0.30);
+      /* Tokyo Night (Dark Mode) — Space-separated RGB channels for full Tailwind opacity support */
+      --bg: 26 27 38;           /* #1a1b26 */
+      --bg-shell: 22 22 30;     /* #16161e */
+      --bg-surface: 31 35 53;   /* #1f2335 */
+      --bg-elevated: 36 40 59;  /* #24283b */
+      --bg-dark: 22 22 30;      /* #16161e */
+      --fg: 192 202 245;        /* #c0caf5 */
+      --fg-muted: 154 165 206;  /* #9aa5ce */
+      --comment: 115 122 162;   /* #737aa2 */
+      --gold: 224 175 104;      /* #e0af68 */
+      --cyan: 125 207 255;      /* #7dcfff */
+      --blue: 122 162 247;      /* #7aa2f7 */
+      --purple: 187 154 247;    /* #bb9af7 */
+      --green: 158 206 106;     /* #9ece6a */
+      --red: 247 118 142;       /* #f7768e */
+      --btn-fg: 22 22 30;       /* #16161e */
+      --border-subtle: rgba(122, 162, 247, 0.14);
+      --border-strong: rgba(125, 207, 255, 0.34);
     }
 
     .daylight-theme {
       /* Naval Dress White / Maritime Daylight (Default Light Mode) */
-      --bg: #eef3f9;
-      --bg-shell: #f6f9fc;
-      --bg-surface: #ffffff;
-      --bg-elevated: #f1f5fa;
-      --bg-dark: #e2e8f0;
-      --fg: #0b162c;
-      --fg-muted: #42546e;
-      --comment: #64748b;
-      --gold: #a16207;
-      --cyan: #0369a1;
-      --blue: #1d4ed8;
-      --green: #047857;
-      --red: #dc2626;
-      --btn-fg: #ffffff;
+      --bg: 238 243 249;        /* #eef3f9 */
+      --bg-shell: 246 249 252;  /* #f6f9fc */
+      --bg-surface: 255 255 255;/* #ffffff */
+      --bg-elevated: 241 245 250;/* #f1f5fa */
+      --bg-dark: 226 232 240;   /* #e2e8f0 */
+      --fg: 11 22 44;           /* #0b162c */
+      --fg-muted: 66 84 110;    /* #42546e */
+      --comment: 100 116 139;   /* #64748b */
+      --gold: 161 98 7;         /* #a16207 */
+      --cyan: 3 105 161;        /* #0369a1 */
+      --blue: 29 78 216;        /* #1d4ed8 */
+      --purple: 124 58 237;     /* #7c3aed */
+      --green: 4 120 87;        /* #047857 */
+      --red: 220 38 38;         /* #dc2626 */
+      --btn-fg: 255 255 255;    /* #ffffff */
       --border-subtle: rgba(11, 22, 44, 0.10);
       --border-strong: rgba(3, 105, 161, 0.32);
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--fg);
+      background-color: rgb(var(--bg));
+      color: rgb(var(--fg));
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       transition: background-color 0.25s ease, color 0.25s ease;
       background-image:
-        radial-gradient(ellipse 60% 45% at 20% 0%, rgba(56, 189, 248, 0.09) 0%, transparent 65%),
-        radial-gradient(ellipse 50% 40% at 90% 10%, rgba(224, 179, 84, 0.06) 0%, transparent 60%);
+        radial-gradient(ellipse 60% 45% at 18% 0%, rgba(122, 162, 247, 0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 52% 42% at 88% 12%, rgba(187, 154, 247, 0.10) 0%, transparent 60%);
       background-attachment: fixed;
       -webkit-tap-highlight-color: transparent;
     }
@@ -74,20 +76,20 @@
 
     /* Bento Surface */
     .bento-card {
-      background: var(--bg-surface);
+      background: rgb(var(--bg-surface));
       border: 1px solid var(--border-subtle);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      box-shadow: 0 12px 32px rgba(10, 12, 20, 0.35), inset 0 1px 0 rgba(192, 202, 245, 0.05);
     }
 
     .daylight-theme .bento-card {
       box-shadow: 0 8px 24px rgba(11, 22, 44, 0.05), 0 1px 2px rgba(11, 22, 44, 0.04);
     }
 
-    /* Subtle tactical grid overlay for Hero */
+    /* Subtle tactical grid overlay for Hero & Telemetry */
     .naval-grid {
       background-image:
-        linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+        linear-gradient(rgba(122, 162, 247, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(122, 162, 247, 0.055) 1px, transparent 1px);
       background-size: 36px 36px;
     }
 
@@ -103,16 +105,16 @@
     }
 
     ::-webkit-scrollbar-track {
-      background: var(--bg-dark);
+      background: rgb(var(--bg-dark));
     }
 
     ::-webkit-scrollbar-thumb {
-      background: rgba(100, 116, 139, 0.45);
+      background: rgba(115, 122, 162, 0.45);
       border-radius: 999px;
     }
 
     ::-webkit-scrollbar-thumb:hover {
-      background: var(--cyan);
+      background: rgb(var(--cyan));
     }
   </style>
   <script>
@@ -121,20 +123,21 @@
         extend: {
           colors: {
             navy: {
-              bg: 'var(--bg)',
-              shell: 'var(--bg-shell)',
-              surface: 'var(--bg-surface)',
-              elevated: 'var(--bg-elevated)',
-              dark: 'var(--bg-dark)',
-              fg: 'var(--fg)',
-              muted: 'var(--fg-muted)',
-              comment: 'var(--comment)',
-              gold: 'var(--gold)',
-              cyan: 'var(--cyan)',
-              blue: 'var(--blue)',
-              green: 'var(--green)',
-              red: 'var(--red)',
-              btnfg: 'var(--btn-fg)',
+              bg: 'rgb(var(--bg) / <alpha-value>)',
+              shell: 'rgb(var(--bg-shell) / <alpha-value>)',
+              surface: 'rgb(var(--bg-surface) / <alpha-value>)',
+              elevated: 'rgb(var(--bg-elevated) / <alpha-value>)',
+              dark: 'rgb(var(--bg-dark) / <alpha-value>)',
+              fg: 'rgb(var(--fg) / <alpha-value>)',
+              muted: 'rgb(var(--fg-muted) / <alpha-value>)',
+              comment: 'rgb(var(--comment) / <alpha-value>)',
+              gold: 'rgb(var(--gold) / <alpha-value>)',
+              cyan: 'rgb(var(--cyan) / <alpha-value>)',
+              blue: 'rgb(var(--blue) / <alpha-value>)',
+              purple: 'rgb(var(--purple) / <alpha-value>)',
+              green: 'rgb(var(--green) / <alpha-value>)',
+              red: 'rgb(var(--red) / <alpha-value>)',
+              btnfg: 'rgb(var(--btn-fg) / <alpha-value>)',
             }
           },
           fontFamily: {
